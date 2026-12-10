@@ -1,0 +1,25 @@
+{
+  "name": "outofcoffee-skills",
+  "description": "Agent skills for Claude Code by Out of Coffee.",
+  "owner": {
+    "name": "Pete Cornish",
+    "email": "outofcoffee@gmail.com",
+    "url": "https://github.com/outofcoffee"
+  },
+  "plugins": [
+    {
+      "name": "outofcoffee",
+      "source": "./",
+      "description": "A collection of agent skills for Claude Code covering pull requests, docs updates, testing, security review, releases and app publishing.",
+      "category": "development",
+      "tags": [
+        "skills",
+        "pull-request",
+        "docs",
+        "testing",
+        "security",
+        "release"
+      ]
+    }
+  ]
+}
