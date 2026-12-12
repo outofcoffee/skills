@@ -2,7 +2,8 @@
 name: dependabot-pr-apply
 description: Use this to cleanly apply open Dependabot pull requests (PRs) in GitHub
 ---
-Ask the user which branch the changes should be applied to. Suggest `develop` if it exists, otherwise suggest `main`.
+
+Ask the user which branch the changes should be applied to. Suggest `develop` if it exists, otherwise suggest a free branch like `chore/dependabot-YYYY-MM-DD`.
 
 Run all tests before starting. If any tests already fail, stop and ask the user what to do.
 
