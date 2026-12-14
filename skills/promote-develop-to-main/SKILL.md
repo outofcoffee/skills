@@ -35,7 +35,7 @@ develop has no unique commits, so main is already a superset. Catch develop up:
    `git merge --ff-only origin/main`. If this is not a clean fast-forward, the
    branches are actually diverged — switch to Path C.
 2. Push develop: `git push origin develop`.
-3. develop now equals main. There is nothing to promote and no release to cut.
+3. develop now equals main. There is nothing to promote.
    Report how many commits develop caught up by, and stop.
 
 # Path B — develop is ahead of main (promote)
@@ -49,7 +49,7 @@ develop leads main and is a superset of it. Promote it:
    Clean fast-forward only.
 4. Push main: `git push origin main`.
 5. Monitor CI on main and confirm all tests and checks pass.
-6. Report the outcome to the user, then continue to Releases if it applies.
+6. Report the outcome to the user.
 
 # Path C — branches have diverged (rebase, then promote)
 
@@ -65,35 +65,3 @@ Both branches carry unique commits. Reconcile before promoting:
 # Path D — already in sync
 
 Nothing to do. Report that develop and main are already in sync, and stop.
-
-# Releases
-
-IMPORTANT: This section applies only if you completed a promotion in this run
-(Path B or Path C) and the repository has a `since.yaml` or `since.yml` file in
-its root. If no promotion happened (Path A or Path D), do not release. If the
-file does not exist, do not continue with this section.
-
-If the repository has a `since.y[a]ml` file, this indicates that its release
-process uses the `since` tool (https://github.com/release-tools/since), which
-should already be installed locally and available on the `PATH`. If the `since`
-command is not installed locally, report this to the user then abort this
-section.
-
-Once the promotion has been completed, switch the local working copy to the main
-branch, then run the command:
-
-```bash
-since project release
-```
-
-This will perform steps like running tests, updating the changelog file,
-committing the changelog and creating a git tag.
-
-If the `since` command completes successfully, run the command:
-
-```bash
-git push origin main --tags
-```
-
-Monitor CI for the release build (for the tag we just pushed) and notify the
-user of the outcome.
