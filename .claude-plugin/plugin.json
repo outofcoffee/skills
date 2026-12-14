@@ -1,0 +1,12 @@
+{
+  "name": "skills",
+  "description": "Skills for commits, pull requests, OpenSpec changes, dependency updates, docs, tests, security review and App Store publishing.",
+  "author": {
+    "name": "Pete Cornish",
+    "url": "https://github.com/outofcoffee"
+  },
+  "homepage": "https://github.com/outofcoffee/skills",
+  "repository": "https://github.com/outofcoffee/skills",
+  "license": "Apache-2.0",
+  "keywords": ["skills", "git", "pull-requests", "openspec", "code-review", "app-store"]
+}

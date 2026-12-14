@@ -1,0 +1,15 @@
+{
+  "name": "outofcoffee",
+  "owner": {
+    "name": "Pete Cornish",
+    "url": "https://github.com/outofcoffee"
+  },
+  "description": "Agent skills for everyday software development.",
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "Skills for commits, pull requests, OpenSpec changes, dependency updates, docs, tests, security review and App Store publishing."
+    }
+  ]
+}
