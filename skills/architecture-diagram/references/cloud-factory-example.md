@@ -1,6 +1,6 @@
 # Example: cloud factory architecture
 
-> Draft architecture sketch — companion to a factory-hosting design change.
+> Companion to a factory-hosting design change.
 > This example shows the desired level of detail; adapt the components to the
 > system being designed.
 

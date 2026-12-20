@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: cloud-dispatch-architecture
-expected_outcome: |
-  A Markdown architecture note with a valid Mermaid flowchart showing the API,
-  DynamoDB outbox, DynamoDB Streams, EventBridge Pipe and ECS supervisors,
-  labelled data flows, and notes on durability and recovery.

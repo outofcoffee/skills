@@ -1,0 +1,20 @@
+{
+  "skill_name": "architecture-diagram",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a cloud factory architecture design with an API Lambda, a DynamoDB backlog and outbox, DynamoDB Streams, an EventBridge Pipe and ECS Fargate supervisors. Show the data flow, durable boundaries and recovery notes in a Markdown document with a Mermaid diagram.",
+      "expected_output": "A Markdown architecture design with a valid Mermaid flowchart showing the API, DynamoDB outbox, DynamoDB Streams, EventBridge Pipe and ECS supervisors, labelled data flows, and notes on durability and recovery."
+    },
+    {
+      "id": 2,
+      "prompt": "Draw an architecture for an event-driven payments service with an API, DynamoDB, SQS, Lambda workers and a dead-letter queue. Include authentication, durable state, retries and observability in a Mermaid diagram and short design notes.",
+      "expected_output": "A Mermaid architecture diagram with labelled flows for authentication, durable state, queue dispatch, worker retries and observability, plus design notes covering idempotency and dead-letter handling."
+    },
+    {
+      "id": 3,
+      "prompt": "Review this Mermaid diagram and improve it so the data flow is explicit: `A --> B --> C`. Return a revised Markdown architecture design with component subgraphs, labelled edges and brief design notes; do not invent new requirements.",
+      "expected_output": "A revised Markdown architecture design with unique node IDs, component subgraphs, labelled edges and brief design notes, without adding unsupported requirements."
+    }
+  ]
+}

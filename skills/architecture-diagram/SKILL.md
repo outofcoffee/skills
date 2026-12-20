@@ -1,15 +1,15 @@
 ---
 name: architecture-diagram
-description: Create detailed, reviewable architecture documents and Mermaid diagrams that show components, boundaries, data flow, durable state, failure and recovery paths. Use whenever the user asks for an architecture diagram, system design, cloud architecture, data-flow diagram, Mermaid diagram, or a technical architecture note; favour explicit component subgraphs, labelled arrows and design notes over a bare visual.
+description: Create detailed, reviewable architecture documents and Mermaid diagrams that show components, boundaries, data flow, durable state, failure and recovery paths. Use whenever the user asks for an architecture diagram, system design, cloud architecture, data-flow diagram, Mermaid diagram, or a technical architecture design; favour explicit component subgraphs, labelled arrows and design notes over a bare visual.
 ---
 
-# Architecture diagrams and notes
+# Architecture design
 
-Produce a Markdown architecture note with a Mermaid diagram and concise design notes. The diagram should explain how work moves through the system, not merely list components.
+Produce a Markdown architecture design with a Mermaid diagram and concise design notes. The diagram should explain how work moves through the system, not merely list components.
 
 ## Workflow
 
-1. **Establish scope and audience.** Separate an architecture sketch from a behaviour specification. Do not invent requirements, claim validation you did not perform, or present a draft as settled design.
+1. **Establish scope and audience.** Distinguish an architecture design from a behaviour specification. Do not invent requirements or claim validation you did not perform.
 2. **Identify components and boundaries.** Group related components into subgraphs such as API, durable state, dispatch, execution and observability. Give each component a role that a reader can understand without reading the implementation.
 3. **Draw the data flow.** Use `flowchart LR` for left-to-right reading or `flowchart TD` for top-to-bottom reading. Give every node a unique ID and a readable label. Label edges with the data or action crossing them — `item + outbox transaction`, `RunTask`, `stdout/stderr` — rather than generic words such as `calls` or `uses`.
 4. **Make durability and failure visible.** Show durable stores, transactions and outboxes, asynchronous handoffs, retries, dead-letter paths and recovery or reconciliation where relevant. Distinguish a fast-path event from the durable record that can recover it.
@@ -21,8 +21,6 @@ Use this structure unless the user asks for something else:
 
 ````markdown
 # [Architecture title]
-
-> Draft architecture sketch — [companion context, if any].
 
 ```mermaid
 flowchart LR
@@ -55,7 +53,6 @@ flowchart LR
 - Asynchronous handoffs and recovery paths are not hidden.
 - Design notes explain trade-offs and follow-ups rather than repeating the diagram.
 - Mermaid syntax is valid, Markdown links resolve, and no secrets or unsupported claims are included.
-- If the result is only a sketch, label it as such.
 
 ## Example
 
