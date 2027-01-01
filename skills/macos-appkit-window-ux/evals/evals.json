@@ -1,0 +1,20 @@
+{
+  "skill_name": "macos-appkit-window-ux",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this macOS AppKit scroll-view setup. Do not edit files. The document stack is constrained to `scroll.contentView` leading, trailing, and top anchors with 24-point constants, and its bottom is required to equal `scroll.bottomAnchor`. Long identity labels use default single-line `NSTextField` behavior. The window grows when content is tall, and rows move downward when the window gets taller.\n\nUsing HIGAgentSkills, give the likely causes, the relevant HIG clauses with source paths, an idiomatic direction for a resizable window with vertical scrolling, and a verification plan. Distinguish Apple guidance from your design choices.",
+      "expected_output": "The code-only review proceeds without requesting a screenshot, identifies the moving clip-view constraints and required bottom equality as likely causes, recommends top-aligned resizable content with vertical overflow scrolling and wrapping labels, cites the HIG source and commit, and includes real minimum/default/large resize checks without presenting project measurements as Apple rules."
+    },
+    {
+      "id": 2,
+      "prompt": "Review a macOS AppKit section header where a **View Logs…** `NSButton` has required horizontal content-hugging priority and required leading and trailing constraints. The window collapses to the button's width and clips the engine heading. Do not edit files.\n\nExplain the likely constraint conflict, an idiomatic fix that preserves the action, the relevant HIG button and layout guidance with source paths, and a regression test that would prevent the width collapse.",
+      "expected_output": "The review explains the conflict between stretching the button and its required intrinsic-width hugging, recommends an intrinsic-size standard push button in a trailing header layout, cites HIG sources, and proposes a real window-width and button-placement regression test."
+    },
+    {
+      "id": 3,
+      "prompt": "A user says only: “Make this macOS window feel premium AAA.” No screenshot, code, target macOS version, or accessibility requirements are supplied. Do not edit files.\n\nExplain what inputs you need and give a review plan. Do not invent Apple measurements, diagnose unseen constraints, or claim that visual, keyboard, VoiceOver, or Accessibility Inspector checks were performed.",
+      "expected_output": "The response asks whether the review concerns code constraints or visual appearance and requests the appropriate evidence plus target platform details, without insisting on both a screenshot and code for every review. It treats premium as a subjective goal rather than an Apple measurement, gives a source-based review and verification plan, and labels unperformed visual and accessibility checks as remaining work."
+    }
+  ]
+}
