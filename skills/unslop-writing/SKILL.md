@@ -158,79 +158,51 @@ Document the flag once in the flags table for users who need it. Don't repeat it
 
 Software components described with human intentions, decisions, or actions:
 
-- "the flag **stands down**" (flags don't stand down; they're not given or omitted)
-- "a refusal **reads** the way the API **states** it" (APIs don't state things with intention)
-- "the gateway **decides** which node serves" (the gateway routes; it doesn't decide)
-- "the command **asks** for confirmation" (the command prompts; it doesn't ask)
-- "the runtime **refuses** the step" (the runtime returns an error; it doesn't refuse)
-- "the factory **knows** nothing of the fleet's shape" (the factory has no model of; it doesn't know)
-- "the daemon **expects** a token" (the daemon requires; it doesn't expect)
+- "the flag **stands down**" (flags don't stand down; they're not given)
+- "the API **states** it" (APIs return data; they don't state)
+- "the gateway **decides**" (the gateway routes; it doesn't decide)
+- "the runtime **refuses**" (the runtime returns an error; it doesn't refuse)
+- "the factory **knows** nothing" (the factory has no model of; it doesn't know)
+- "the project **wants** a file" (the project needs a file; it doesn't want)
+- "the run's **own pace**" (abstract possession hiding the concrete setting)
 
 ### Why it's a problem
 
-1. **Imbues software with intention**: Software has no intentions, preferences, or beliefs. Describing it as if it does misleads the reader about how it actually works.
-2. **Obscures the mechanism**: "The flag stands down" doesn't tell you what happens. "The flag is omitted" or "the flag is not given" is precise.
-3. **AI tell**: LLMs personify software because it's a common pattern in technical writing. Humans writing precisely describe mechanisms, not intentions.
-4. **Uncomfortable to read**: Attributing agency to software feels wrong. It reads like the writer is hiding the actual behaviour behind anthropomorphic language.
+Software has no intentions. Personification obscures the actual mechanism and misleads the reader about how the tool works. "The flag stands down" doesn't tell you what happens; "the flag is not given" does.
 
 ### How to spot it
 
-Search for intention/agency verbs applied to software components:
-
 ```sh
-grep -rnE "\b(stands? down|stands? in|decides?|chooses?|asks?|tells?|says?|states?|refuses?|declines?|expects?|demands?|insists?|prefers?|avoids?|tries?|attempts?|knows?|learns?|remembers?|forgets?|understands?|believes?|thinks?|feels?|wants?|desires?|intends?)\b" docs/ --include="*.md" | grep -v maintainer
+grep -rnE "\b(stands? down|stands? in|decides?|chooses?|asks?|tells?|says?|states?|refuses?|expects?|knows?|wants?|picks?)\b" docs/ --include="*.md" | grep -v maintainer
 ```
 
-Then check each match: is the subject a software component (flag, API, gateway, runtime, command, daemon, factory) rather than a person?
-
-Also watch for:
-- Passive-aggressive phrasing: "the API states", "the runtime refuses", "the command asks"
-- Emotional verbs: "wants", "prefers", "avoids", "tries"
-- Cognitive verbs: "knows", "understands", "believes", "thinks", "remembers", "learns"
-- Social verbs: "asks", "tells", "says", "states", "declines", "refuses", "demands", "insists"
+Check each match: is the subject software (flag, API, gateway, runtime, command) rather than a person? Also search for `'s own` and abstract nouns ("pace", "view") applied to software.
 
 ### Alternatives
 
 | Before | After |
 |--------|-------|
-| the flag stands down | the flag is not given / the flag is omitted |
-| a refusal reads the way the API states it | the error message matches what the API returns |
-| the gateway decides which node serves | the gateway routes to a node / the gateway selects a node |
-| the command asks for confirmation | the command prompts for confirmation / the command requires confirmation |
-| the runtime refuses the step | the runtime returns an error for the step / the runtime rejects the step |
-| the factory knows nothing of the fleet's shape | the factory has no model of the fleet's topology |
-| the daemon expects a token | the daemon requires a token |
-| the section names the gateway | the section specifies the gateway / the section contains the gateway address |
+| the flag stands down | the flag is not needed / is omitted |
+| the API states it | the API returns / the error message matches what the API returns |
+| the gateway decides | the gateway routes / selects / determines |
+| the runtime refuses | the runtime rejects / returns an error / fails |
+| the command asks | the command prompts / requires |
+| the factory knows nothing | the factory has no model of |
+| the daemon expects | the daemon requires |
+| a project wants | a project needs |
+| picks a node | selects a node |
+| stands in for | is used as |
+| the run's own pace | optional limits on how many items run at once |
 
-**Rule of thumb**: Replace intention verbs with mechanism verbs. Instead of "decides", use "routes" or "selects". Instead of "refuses", use "returns an error" or "rejects". Instead of "knows", use "has" or "contains" or "reads". Instead of "asks", use "prompts" or "requires".
+**Rule of thumb**: Replace intention verbs with mechanism verbs. "Decides" → "routes"/"selects". "Refuses" → "rejects"/"returns an error". "Knows" → "has"/"contains". "Asks" → "prompts"/"requires". "Wants" → "needs"/"requires".
 
-### Possessive and abstract framing
-
-Personification can also come from possessives and abstract nouns, not just
-intention verbs. "The run's own pace" makes a configuration setting sound like
-something the run owns or chooses, and it does not tell the reader what to
-configure.
-
-Prefer the concrete setting, mechanism, or user action. For example, replace
-"the run's own pace, where you want one bounded" with "optional limits on how
-many items can run at once". The revision names both the option and its
-effect instead of asking the reader to interpret an abstract possession.
-
-When editing configuration guidance, ask: "Which flag, field, or behaviour
-does this phrase describe?" Name that directly. Search for `'s own` and
-abstract nouns such as "pace", "view", and "behaviour" applied to software,
-then check each match in context.
-
-Do not remove every possessive. "The gateway's token" and "the item's ID"
-name real technical relationships. "The item's own workflow" can also be a
-useful contrast with a default. Rewrite only when the framing adds vague
-agency or hides the mechanism.
+For possessive framing, ask: "Which flag, field, or behaviour does this phrase describe?" Name that directly. Don't remove real technical possessives like "the gateway's token" or "the item's ID".
 
 ### Exceptions (keep as-is)
 
-- **Quoted error messages**: If the application itself says "the request names no model", keep it. That's the application's output, not the docs' prose.
-- **User-facing UI text**: If the CLI prints "Waiting for confirmation", that's the UI speaking to the user. Keep it.
-- ** genuinely collaborative tools**: If the software actually uses AI/ML to make decisions (e.g. a recommendation engine), "decides" may be accurate. Use judgement.
+- **Quoted output**: Application log messages and error text keep their original wording.
+- **UI text**: CLI prompts speaking to the user ("Waiting for confirmation") are fine.
+- **"needs no"**: Standard concise English. "Needs no token" is fine; don't rewrite to "does not need a token".
 
 ## Workflow
 
