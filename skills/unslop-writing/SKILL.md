@@ -1,6 +1,6 @@
 ---
 name: unslop-writing
-description: Spot and fix terse, ambiguous AI-generated writing patterns in technical docs. Covers '<verb>s no <object>' constructions, ambiguous pronouns, dense jargon dumps, and repeated boilerplate. Complements /human-writing.
+description: Spot and fix terse, ambiguous AI-generated writing patterns in technical docs. Covers '<verb>s no <object>' constructions, ambiguous pronouns, dense jargon dumps, repeated boilerplate, and software personification. Complements /human-writing.
 ---
 
 # Unslop Writing
@@ -152,6 +152,64 @@ spinloop work abort fix-parser
 
 Document the flag once in the flags table for users who need it. Don't repeat it in every example.
 
+## Pattern 5: Personification of software
+
+### What it looks like
+
+Software components described with human intentions, decisions, or actions:
+
+- "the flag **stands down**" (flags don't stand down; they're not given or omitted)
+- "a refusal **reads** the way the API **states** it" (APIs don't state things with intention)
+- "the gateway **decides** which node serves" (the gateway routes; it doesn't decide)
+- "the command **asks** for confirmation" (the command prompts; it doesn't ask)
+- "the runtime **refuses** the step" (the runtime returns an error; it doesn't refuse)
+- "the factory **knows** nothing of the fleet's shape" (the factory has no model of; it doesn't know)
+- "the daemon **expects** a token" (the daemon requires; it doesn't expect)
+
+### Why it's a problem
+
+1. **Imbues software with intention**: Software has no intentions, preferences, or beliefs. Describing it as if it does misleads the reader about how it actually works.
+2. **Obscures the mechanism**: "The flag stands down" doesn't tell you what happens. "The flag is omitted" or "the flag is not given" is precise.
+3. **AI tell**: LLMs personify software because it's a common pattern in technical writing. Humans writing precisely describe mechanisms, not intentions.
+4. **Uncomfortable to read**: Attributing agency to software feels wrong. It reads like the writer is hiding the actual behaviour behind anthropomorphic language.
+
+### How to spot it
+
+Search for intention/agency verbs applied to software components:
+
+```sh
+grep -rnE "\b(stands? down|stands? in|decides?|chooses?|asks?|tells?|says?|states?|refuses?|declines?|expects?|demands?|insists?|prefers?|avoids?|tries?|attempts?|knows?|learns?|remembers?|forgets?|understands?|believes?|thinks?|feels?|wants?|desires?|intends?)\b" docs/ --include="*.md" | grep -v maintainer
+```
+
+Then check each match: is the subject a software component (flag, API, gateway, runtime, command, daemon, factory) rather than a person?
+
+Also watch for:
+- Passive-aggressive phrasing: "the API states", "the runtime refuses", "the command asks"
+- Emotional verbs: "wants", "prefers", "avoids", "tries"
+- Cognitive verbs: "knows", "understands", "believes", "thinks", "remembers", "learns"
+- Social verbs: "asks", "tells", "says", "states", "declines", "refuses", "demands", "insists"
+
+### Alternatives
+
+| Before | After |
+|--------|-------|
+| the flag stands down | the flag is not given / the flag is omitted |
+| a refusal reads the way the API states it | the error message matches what the API returns |
+| the gateway decides which node serves | the gateway routes to a node / the gateway selects a node |
+| the command asks for confirmation | the command prompts for confirmation / the command requires confirmation |
+| the runtime refuses the step | the runtime returns an error for the step / the runtime rejects the step |
+| the factory knows nothing of the fleet's shape | the factory has no model of the fleet's topology |
+| the daemon expects a token | the daemon requires a token |
+| the section names the gateway | the section specifies the gateway / the section contains the gateway address |
+
+**Rule of thumb**: Replace intention verbs with mechanism verbs. Instead of "decides", use "routes" or "selects". Instead of "refuses", use "returns an error" or "rejects". Instead of "knows", use "has" or "contains" or "reads". Instead of "asks", use "prompts" or "requires".
+
+### Exceptions (keep as-is)
+
+- **Quoted error messages**: If the application itself says "the request names no model", keep it. That's the application's output, not the docs' prose.
+- **User-facing UI text**: If the CLI prints "Waiting for confirmation", that's the UI speaking to the user. Keep it.
+- ** genuinely collaborative tools**: If the software actually uses AI/ML to make decisions (e.g. a recommendation engine), "decides" may be accurate. Use judgement.
+
 ## Workflow
 
 When asked to "unslop" or clean up technical docs:
@@ -160,13 +218,14 @@ When asked to "unslop" or clean up technical docs:
 2. Search for section headings starting with "What it" or paragraphs starting with "It" (Pattern 2)
 3. Read opening paragraphs and count undefined terms (Pattern 3)
 4. Look for repeated flags in command examples (Pattern 4)
-5. Fix each instance, checking article rules (a/an) after "does not <verb>"
-6. Run `/human-writing` afterwards for the marketing-prose tells this skill doesn't cover
+5. Search for personification verbs applied to software (Pattern 5)
+6. Fix each instance, checking article rules (a/an) after "does not <verb>"
+7. Run `/human-writing` afterwards for the marketing-prose tells this skill doesn't cover
 
 ## Relationship to /human-writing
 
 `/human-writing` covers: inflated symbolism, promotional language, vague attributions, em dash overuse, rule of three, negative parallelisms, AI vocabulary words, and chatbot artifacts.
 
-This skill covers: terse negation, ambiguous pronouns, jargon density, and repeated boilerplate — patterns specific to technical documentation that `/human-writing` doesn't address.
+This skill covers: terse negation, ambiguous pronouns, jargon density, repeated boilerplate, and software personification — patterns specific to technical documentation that `/human-writing` doesn't address.
 
 Use both for a complete pass. Run this skill first for grammatical clarity, then `/human-writing` for tone and style.
