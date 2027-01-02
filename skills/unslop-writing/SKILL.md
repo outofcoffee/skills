@@ -1,6 +1,6 @@
 ---
 name: unslop-writing
-description: Spot and fix terse, ambiguous AI-generated writing patterns in technical docs. Covers '<verb>s no <object>' constructions, ambiguous pronouns, dense jargon dumps, repeated boilerplate, and software personification. Complements /human-writing.
+description: Spot and fix terse, ambiguous AI-generated writing patterns in technical docs. Covers '<verb>s no <object>' constructions, ambiguous pronouns, dense jargon dumps, repeated boilerplate, and software personification, including possessive framing. Complements /human-writing.
 ---
 
 # Unslop Writing
@@ -204,6 +204,28 @@ Also watch for:
 
 **Rule of thumb**: Replace intention verbs with mechanism verbs. Instead of "decides", use "routes" or "selects". Instead of "refuses", use "returns an error" or "rejects". Instead of "knows", use "has" or "contains" or "reads". Instead of "asks", use "prompts" or "requires".
 
+### Possessive and abstract framing
+
+Personification can also come from possessives and abstract nouns, not just
+intention verbs. "The run's own pace" makes a configuration setting sound like
+something the run owns or chooses, and it does not tell the reader what to
+configure.
+
+Prefer the concrete setting, mechanism, or user action. For example, replace
+"the run's own pace, where you want one bounded" with "optional limits on how
+many items can run at once". The revision names both the option and its
+effect instead of asking the reader to interpret an abstract possession.
+
+When editing configuration guidance, ask: "Which flag, field, or behaviour
+does this phrase describe?" Name that directly. Search for `'s own` and
+abstract nouns such as "pace", "view", and "behaviour" applied to software,
+then check each match in context.
+
+Do not remove every possessive. "The gateway's token" and "the item's ID"
+name real technical relationships. "The item's own workflow" can also be a
+useful contrast with a default. Rewrite only when the framing adds vague
+agency or hides the mechanism.
+
 ### Exceptions (keep as-is)
 
 - **Quoted error messages**: If the application itself says "the request names no model", keep it. That's the application's output, not the docs' prose.
@@ -218,7 +240,8 @@ When asked to "unslop" or clean up technical docs:
 2. Search for section headings starting with "What it" or paragraphs starting with "It" (Pattern 2)
 3. Read opening paragraphs and count undefined terms (Pattern 3)
 4. Look for repeated flags in command examples (Pattern 4)
-5. Search for personification verbs applied to software (Pattern 5)
+5. Search for personification verbs and possessive or abstract framing
+   applied to software (Pattern 5)
 6. Fix each instance, checking article rules (a/an) after "does not <verb>"
 7. Run `/human-writing` afterwards for the marketing-prose tells this skill doesn't cover
 
